@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO'S LYING?</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background: linear-gradient(135deg,#17153B,#433D8B,#C8ACD6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #252044;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  background: white;
+  border-radius: 28px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 15px 40px #0004;
+}
+
+h1 {
+  color: #433D8B;
+  font-size: clamp(35px,7vw,58px);
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.emoji {
+  font-size: 60px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.rules {
+  background: #F2F0FF;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: left;
+  margin: 25px 0;
+  line-height: 2;
+  font-size: 17px;
+}
+
+.rules h2 {
+  color: #433D8B;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+  font-family: inherit;
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.main-btn {
+  background: #433D8B;
+  color: white;
+  padding: 16px 35px;
+  border-radius: 14px;
+  font-size: 19px;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.team {
+  flex: 1;
+  padding: 15px;
+  border-radius: 16px;
+  font-weight: bold;
+}
+
+.team1 {
+  background: #DCEEFF;
+  color: #1769AA;
+}
+
+.team2 {
+  background: #FFE1E9;
+  color: #C8325A;
+}
+
+.score {
+  display: block;
+  font-size: 35px;
+  margin-top: 8px;
+}
+
+.progress {
+  background: #E8E6F5;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #6B5DD3;
+  transition: .4s;
+}
+
+.question-info {
+  color: #777;
+  font-weight: bold;
+  margin: 20px;
+}
+
+.question-box {
+  background: #F2F0FF;
+  border: 3px solid #E0DBFF;
+  border-radius: 22px;
+  min-height: 170px;
+  padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.question {
+  font-size: clamp(23px,4vw,33px);
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.answer-btn {
+  padding: 22px 10px;
+  color: white;
+  border-radius: 17px;
+  font-size: 25px;
+}
+
+.answer-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.true-btn {
+  background: #20A36B;
+}
+
+.false-btn {
+  background: #E94B62;
+}
+
+.feedback {
+  min-height: 70px;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+.feedback small {
+  display: block;
+  font-size: 15px;
+  font-weight: normal;
+  margin-top: 8px;
+}
+
+.team-pick {
+  margin: 20px 0;
+}
+
+.team-pick p {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.team-pick button {
+  padding: 15px;
+  border-radius: 12px;
+  margin: 5px;
+  font-size: 17px;
+}
+
+.team-one-btn {
+  background: #DCEEFF;
+  color: #1769AA;
+}
+
+.team-two-btn {
+  background: #FFE1E9;
+  color: #C8325A;
+}
+
+.next-btn {
+  display: none;
+  margin: 15px auto;
+}
+
+.final-score {
+  background: #F2F0FF;
+  padding: 25px;
+  border-radius: 20px;
+  margin: 25px 0;
+}
+
+.final-score p {
+  font-size: 23px;
+  margin: 15px;
+}
+
+.final-score h2 {
+  color: #433D8B;
+}
+
+@media(max-width:500px) {
+  .container {
+    padding: 20px 13px;
+  }
+
+  .scoreboard {
+    gap: 8px;
+  }
+
+  .team {
+    font-size: 14px;
+  }
+
+  .score {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- START SCREEN -->
+
+<section id="startScreen">
+
+  <div class="emoji">🤥</div>
+
+  <h1>WHO'S LYING?</h1>
+
+  <p class="subtitle">TRUE OR FALSE? Find the lie!</p>
+
+  <div class="rules">
+    <h2>🎮 HOW TO PLAY</h2>
+    <p>👥 1. Divide into two teams.</p>
+    <p>👀 2. Read the sentence carefully.</p>
+    <p>📢 3. Shout TRUE or FALSE!</p>
+    <p>⏱️ 4. You have 3 seconds to answer.</p>
+    <p>⭐ 5. Get points for correct answers.</p>
+    <p>🏆 6. Find the lies and win bonus points!</p>
+  </div>
+
+  <button class="main-btn" onclick="startGame()">
+    LET'S PLAY! 🚀
+  </button>
+
+</section>
+
+
+<!-- GAME SCREEN -->
+
+<section id="gameScreen" class="hidden">
+
+  <h1>WHO'S LYING? 🤥</h1>
+
+  <div class="scoreboard">
+
+    <div class="team team1">
+      🔵 TEAM 1
+      <span class="score" id="score1">0</span>
+    </div>
+
+    <div class="team team2">
+      🔴 TEAM 2
+      <span class="score" id="score2">0</span>
+    </div>
+
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <p class="question-info" id="questionInfo"></p>
+
+  <div class="question-box">
+    <div class="question" id="questionText"></div>
+  </div>
+
+  <div class="answers">
+
+    <button class="answer-btn true-btn" onclick="checkAnswer(true)">
+      TRUE ✓
+    </button>
+
+    <button class="answer-btn false-btn" onclick="checkAnswer(false)">
+      FALSE ✗
+    </button>
+
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <div class="team-pick hidden" id="teamPick">
+
+    <p>🏆 WHICH TEAM GETS THE POINT?</p>
+
+    <button class="team-one-btn" onclick="awardPoint(1)">
+      🔵 TEAM 1
+    </button>
+
+    <button class="team-two-btn" onclick="awardPoint(2)">
+      🔴 TEAM 2
+    </button>
+
+  </div>
+
+  <button class="main-btn next-btn" id="nextBtn" onclick="nextQuestion()">
+    NEXT QUESTION ➜
+  </button>
+
+</section>
+
+
+<!-- FINAL SCREEN -->
+
+<section id="endScreen" class="hidden">
+
+  <div class="emoji">🏆</div>
+
+  <h1>GAME OVER!</h1>
+
+  <p class="subtitle">Amazing work, everyone!</p>
+
+  <div class="final-score">
+
+    <h2>FINAL SCORES</h2>
+
+    <p>🔵 TEAM 1: <strong id="final1">0</strong></p>
+
+    <p>🔴 TEAM 2: <strong id="final2">0</strong></p>
+
+    <h2 id="winner"></h2>
+
+  </div>
+
+  <p style="font-size:20px;margin:20px">
+    You're all brilliant! 🌟
+  </p>
+
+  <button class="main-btn" onclick="restartGame()">
+    PLAY AGAIN 🔄
+  </button>
+
+</section>
+
+</div>
+
+
+<script>
+
+// SOUND EFFECTS
+
+const sounds = {
+  start: new Audio("https://actions.google.com/sounds/v1/cartoon/pop.ogg"),
+  correct: new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"),
+  wrong: new Audio("https://actions.google.com/sounds/v1/cartoon/boing.ogg"),
+  win: new Audio("https://actions.google.com/sounds/v1/cartoon/concussive_drum_hit.ogg")
+};
+
+function playSound(type) {
+  const sound = sounds[type];
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+}
+
+
+// QUESTIONS
+
+const questions = [
+  {text:"Exam rule: You should cheat.", answer:false},
+  {text:"I'm tired. I will sleep.", answer:true},
+  {text:"My alarm rings. I have to wake up.", answer:true},
+  {text:"Look at the sun! It might snow.", answer:false},
+  {text:"I have a ticket. I am going to watch a movie.", answer:true},
+  {text:"You have a headache. You must drink acid.", answer:false},
+  {text:"Phone rings! I will answer it.", answer:true},
+  {text:"It is a school rule. Students have to wear uniforms.", answer:true},
+  {text:"I am going to eat 20 burgers tonight.", answer:false},
+  {text:"You look tired. You should sleep early.", answer:true},
+  {text:"Maybe it rains later. I might take an umbrella.", answer:true},
+  {text:"Red light! Drivers must stop.", answer:true}
+];
+
+
+// PRAISE MESSAGES
+
+const praise = [
+  "Amazing! 🎉",
+  "Brilliant! 🌟",
+  "Well done! 👏",
+  "Excellent! 💜",
+  "Fantastic! 🚀",
+  "You're awesome! 🥳",
+  "Great job! ⭐",
+  "Super! 🎊",
+  "Perfect! 💫",
+  "Wonderful! 🏆"
+];
+
+
+// GAME VARIABLES
+
+let currentQuestion = 0;
+let score1 = 0;
+let score2 = 0;
+let answered = false;
+
+
+// START GAME
+
+function startGame() {
+
+  playSound("start");
+
+  document.getElementById("startScreen").classList.add("hidden");
+
+  document.getElementById("gameScreen").classList.remove("hidden");
+
+  loadQuestion();
+
+}
+
+
+// LOAD QUESTION
+
+function loadQuestion() {
+
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionText").textContent = q.text;
+
+  document.getElementById("questionInfo").textContent =
+    "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
+
+  document.getElementById("progressBar").style.width =
+    (currentQuestion / questions.length * 100) + "%";
+
+  document.getElementById("feedback").innerHTML = "";
+
+  document.getElementById("teamPick").classList.add("hidden");
+
+  document.getElementById("nextBtn").style.display = "none";
+
+  document.querySelectorAll(".answer-btn").forEach(btn => {
+    btn.disabled = false;
+  });
+
+}
+
+
+// CHECK ANSWER
+
+function checkAnswer(choice) {
+
+  if (answered) return;
+
+  const correct = questions[currentQuestion].answer;
+
+  const feedback = document.getElementById("feedback");
+
+  if (choice === correct) {
+
+    answered = true;
+
+    playSound("correct");
+
+    const message = praise[Math.floor(Math.random() * praise.length)];
+
+    if (correct === false) {
+
+      feedback.innerHTML =
+        message +
+        "<small>Bonus point! You found the lie! 🎯</small>";
+
+    } else {
+
+      feedback.innerHTML = message;
+
+    }
+
+    document.getElementById("teamPick").classList.remove("hidden");
+
+    document.querySelectorAll(".answer-btn").forEach(btn => {
+      btn.disabled = true;
+    });
+
+  } else {
+
+    playSound("wrong");
+
+    feedback.innerHTML =
+      "Try again! 😢<small>Think carefully and try once more!</small>";
+
+  }
+
+}
+
+
+// AWARD POINTS
+
+function awardPoint(team) {
+
+  if (team === 1) {
+    score1++;
+  } else {
+    score2++;
+  }
+
+  // Extra point for finding a false sentence
+
+  if (questions[currentQuestion].answer === false) {
+
+    if (team === 1) {
+      score1++;
+    } else {
+      score2++;
+    }
+
+  }
+
+  document.getElementById("score1").textContent = score1;
+
+  document.getElementById("score2").textContent = score2;
+
+  document.getElementById("teamPick").classList.add("hidden");
+
+  document.getElementById("nextBtn").style.display = "block";
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+
+}
+
+
+// RESULTS
+
+function showResults() {
+
+  document.getElementById("gameScreen").classList.add("hidden");
+
+  document.getElementById("endScreen").classList.remove("hidden");
+
+  document.getElementById("final1").textContent = score1;
+
+  document.getElementById("final2").textContent = score2;
+
+  let result;
+
+  if (score1 > score2) {
+    result = "🔵 TEAM 1 WINS! 🎉";
+  } else if (score2 > score1) {
+    result = "🔴 TEAM 2 WINS! 🎉";
+  } else {
+    result = "🤝 IT'S A TIE!";
+  }
+
+  document.getElementById("winner").textContent = result;
+
+  playSound("win");
+
+}
+
+
+// RESTART
+
+function restartGame() {
+
+  currentQuestion = 0;
+  score1 = 0;
+  score2 = 0;
+
+  document.getElementById("score1").textContent = 0;
+  document.getElementById("score2").textContent = 0;
+
+  document.getElementById("endScreen").classList.add("hidden");
+
+  document.getElementById("startScreen").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
